@@ -2,6 +2,28 @@
 
 `io.github.mj-youn.distribution` (Gradle) & `distribution-maven-plugin` (Maven) 빌드/배포 플러그인의 버전별 릴리즈 노트입니다. ✨
 
+## 🎯 [4.0.1] - 2026-12-24
+
+> 🛠️ **Patch Release** — 풀스크린 TUI 마법사(`install_service.sh`)에서 패키지 구조·CLI 옵션 기반 **배포 방식(`docker`/`legacy`) 및 런타임 엔진(`jar`/`tomcat`) 자동 감지**를 복원하여, 이미 판별 가능한 단계는 자동으로 건너뛰도록 개선했습니다.
+
+### ✨ 주요 개선 사항 (Improvements)
+
+#### 1. ⚡ TUI 마법사 무프롬프트 자동 감지 복원 (`scripts/deploy/install_service.sh`)
+
+- `detect_wizard_defaults()`를 추가해 마법사 진입 시 패키지 구조를 먼저 분석합니다:
+    - `.tar` 파일 존재 또는 `docker-compose.yml`만 존재 → `docker` 자동 확정 (**1·2단계 생략 후 3단계 직행**)
+    - `webapps/ROOT` 또는 `tomcat/` 존재 → `tomcat` 자동 확정 (**2단계 생략**)
+    - `libs/` 또는 `lib/` 존재 → `jar` 자동 확정 (**2단계 생략**)
+    - `--mode=...`, `--type=...` CLI 옵션 지정 값도 동일하게 존중해 해당 단계를 건너뜁니다.
+- `Step 4`(최종 확인) 요약 카드에 `· 자동 감지` 배지를 표시하며, `설정 다시 수정하기`를 선택하면 언제든 1단계부터 수동 변경이 가능합니다.
+
+#### 2. 🤖 GitHub Actions CI/CD 및 테스트 안정화
+
+- `ci.yml` / `release.yml` 워크플로우 액션을 Node.js 24 대응 최신 메이저(`checkout@v7`, `setup-java@v6`, `setup-gradle@v6`)로 갱신.
+- `test_rollback.sh`에 `getent` 모킹을 추가해 Ubuntu Linux CI 환경에서 `MOCK_HOME` 격리를 보장.
+
+---
+
 ## 🎯 [4.0.0] - 2026-12-24
 
 > 🚀 **Major Release** — 서비스 배포·롤백·삭제 스크립트를 **외부 의존성 없는 Pure Bash 풀스크린 ANSI TUI + 마우스(SGR 클릭/스크롤 휠) 마법사**로 전면 개편했습니다. 비대화형(CI/CD), `--no-tui`, `--yes` 환경에서는 기존 텍스트 프롬프트/자동 실행 모드로 완벽히 폴백됩니다.

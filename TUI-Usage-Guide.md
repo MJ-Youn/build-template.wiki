@@ -1,4 +1,4 @@
-# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.0.0+)
+# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.0.1+)
 
 v4.0.0부터 `install_service.sh`, `rollback_service.sh`, `uninstall_service.sh`는 **외부 의존성 없는 Pure Bash 풀스크린 ANSI TUI**(`Alternate Screen Buffer` + **SGR 마우스 클릭/스크롤 휠**)로 동작합니다.
 
@@ -31,7 +31,20 @@ TUI_MOUSE=0 ./install_service.sh
 
 ## 1️⃣ 초기 배포 예제 (신규 설치)
 
-기존 서비스가 감지되지 않으면 `방식 ── 엔진 ── 경로 ── 확인` **4단계 마법사**가 한 화면씩 진행됩니다.
+기존 서비스가 감지되지 않으면 패키지 구조를 먼저 분석합니다:
+
+- **자동 감지 가능 시 (v4.0.1+)**: `.tar` 또는 `docker-compose.yml`만 있는 Docker 패키지는 **1·2단계를 생략하고 바로 `Step 3`(경로 입력)으로 직행**하며, `libs/`·`webapps/` 패키지도 해당 런타임 엔진 단계(`Step 2`)를 자동으로 건너뜁니다.
+- **자동 감지 불가 시**: `방식 ── 엔진 ── 경로 ── 확인` **4단계 마법사**가 한 화면씩 진행됩니다.
+
+### (A) 자동 감지되는 패키지 예 (Docker 패키지 → 1·2단계 생략)
+
+> `docker/docker-compose.yml`이 감지되면 곧바로 `Step 3`(경로 입력)으로 열리고, `Step 4` 요약 카드에 **`docker (Container · 자동 감지)`**가 표시됩니다.
+
+![자동 감지 3단계 경로 입력 직행](images/auto_detect_step3.png)
+
+![자동 감지 4단계 최종 확인](images/auto_detect_step4.png)
+
+### (B) 수동 선택이 필요한 경우 (4단계 전체)
 
 ### Step 1/4: 배포 방식 선택 (Legacy / Docker)
 
