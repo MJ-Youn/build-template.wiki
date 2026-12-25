@@ -2,6 +2,21 @@
 
 `io.github.mj-youn.distribution` (Gradle) & `distribution-maven-plugin` (Maven) 빌드/배포 플러그인의 버전별 릴리즈 노트입니다. ✨
 
+## 🎯 [4.1.1] - 2026-12-25
+
+> 🛠️ **Patch Release** — 대화형 터미널에서 `--dry-run` 완료 후, **기본 포커스를 `여기서 종료 (변경 없음)`으로 안전하게 유지**한 채 **이 계획대로 바로 실제 실행**으로 전환할 수 있는 메뉴를 추가했습니다.
+
+### ✨ 주요 개선 사항 (Improvements)
+
+#### 1. 🚀 `--dry-run` 완료 후 대화형 실제 실행 전환 (`install` / `rollback` / `uninstall`)
+
+- `install_service.sh --dry-run`, `rollback_service.sh --dry-run` (`--delete`, `--clear` 포함), `uninstall_service.sh --dry-run` 완료 화면에 대화형 선택 메뉴 추가:
+    - `❯ 여기서 종료 (변경 없음)` ← **기본 포커스** (실수로 Enter를 눌러도 안전하게 종료)
+    - `이 계획대로 실제 실행하기` ← 방금 검증한 설정 그대로 즉시 실행
+- **비대화형 안전성 보장**: `CI=true`, 파이프 입력, `--no-tui`, `--yes` 환경에서는 메뉴를 묻지 않고 변경 0건으로 즉시 종료합니다.
+
+---
+
 ## 🎯 [4.1.0] - 2026-12-25
 
 > ✨ **Minor Release** — `install_service.sh`, `rollback_service.sh`, `uninstall_service.sh` 3종 스크립트 모두에 **실제 변경 없이 사전 검증 및 실행 계획만 출력하는 `--dry-run` 옵션**을 추가했습니다.
