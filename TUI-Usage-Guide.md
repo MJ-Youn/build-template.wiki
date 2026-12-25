@@ -1,4 +1,4 @@
-# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.0.1+)
+# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.1.0+)
 
 v4.0.0부터 `install_service.sh`, `rollback_service.sh`, `uninstall_service.sh`는 **외부 의존성 없는 Pure Bash 풀스크린 ANSI TUI**(`Alternate Screen Buffer` + **SGR 마우스 클릭/스크롤 휠**)로 동작합니다.
 
@@ -118,6 +118,32 @@ TUI_MOUSE=0 ./install_service.sh
 로그 디렉토리·Docker 이미지 삭제 여부를 **체크박스(`tui_multiselect`)**로 한 화면에서 선택한 뒤 최종 확인을 거쳐 안전하게 제거합니다.
 
 ![서비스 삭제 옵션 체크박스](images/uninstall_options.png)
+
+---
+
+## 5️⃣ 사전 검증 / 시뮬레이션 (`--dry-run`, v4.1.0+)
+
+실제 서버 파일·서비스·스냅샷을 **단 하나도 변경하지 않고**, 감지 결과와 예정 작업 목록만 미리 확인할 수 있습니다.
+
+```bash
+./install_service.sh --dry-run
+./rollback_service.sh --dry-run
+./rollback_service.sh --delete=<REV_ID> --dry-run
+./rollback_service.sh --clear --dry-run
+./uninstall_service.sh --dry-run
+```
+
+### ① 설치 드라이런 (`install_service.sh --dry-run`)
+
+![설치 드라이런 실행 결과](images/dryrun_install.png)
+
+### ② 롤백 드라이런 (`rollback_service.sh --dry-run`)
+
+![롤백 드라이런 실행 결과](images/dryrun_rollback.png)
+
+### ③ 삭제 드라이런 (`uninstall_service.sh --dry-run`)
+
+![삭제 드라이런 실행 결과](images/dryrun_uninstall.png)
 
 ---
 

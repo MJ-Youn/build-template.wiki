@@ -2,6 +2,25 @@
 
 `io.github.mj-youn.distribution` (Gradle) & `distribution-maven-plugin` (Maven) 빌드/배포 플러그인의 버전별 릴리즈 노트입니다. ✨
 
+## 🎯 [4.1.0] - 2026-12-25
+
+> ✨ **Minor Release** — `install_service.sh`, `rollback_service.sh`, `uninstall_service.sh` 3종 스크립트 모두에 **실제 변경 없이 사전 검증 및 실행 계획만 출력하는 `--dry-run` 옵션**을 추가했습니다.
+
+### ✨ 주요 신규 기능 (Features)
+
+#### 1. 🧪 `--dry-run` 사전 검증 / 시뮬레이션 모드 추가
+
+- **`install_service.sh --dry-run`**: 기존 설치 감지, 자동 감지, 일반 사용자 모드 사전 검증 후 디렉토리 생성·복사·스냅샷·Docker·서비스 등록을 수행하지 않고 실행 계획 카드만 출력. (TUI 헤더에 `[DRY-RUN]` 배지 표시)
+- **`rollback_service.sh --dry-run`** (`--delete=<REV> --dry-run`, `--clear --dry-run` 포함): 실제 복원/스냅샷 삭제 없이 대상 정보와 예정 작업만 출력.
+- **`uninstall_service.sh --dry-run`**: 배포 방식/로그 경로 감지 후 확인 프롬프트 없이 삭제 대상 요약 카드와 예정 작업만 출력.
+
+#### 2. 🧪 테스트 추가 (`scripts/common/tests/test_dry_run.sh`)
+
+- 3개 스크립트 `--help` 문서화, 실제 파일 생성/삭제 **0건** 검증, exit code `0` 검증 (총 17개 케이스).
+- 전체 Bash 테스트 스위트 통과: **5개 스크립트, 114 passed, 0 failed**.
+
+---
+
 ## 🎯 [4.0.1] - 2026-12-24
 
 > 🛠️ **Patch Release** — 풀스크린 TUI 마법사(`install_service.sh`)에서 패키지 구조·CLI 옵션 기반 **배포 방식(`docker`/`legacy`) 및 런타임 엔진(`jar`/`tomcat`) 자동 감지**를 복원하여, 이미 판별 가능한 단계는 자동으로 건너뛰도록 개선했습니다.
