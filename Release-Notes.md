@@ -2,6 +2,17 @@
 
 `io.github.mj-youn.distribution` (Gradle) & `distribution-maven-plugin` (Maven) 빌드/배포 플러그인의 버전별 릴리즈 노트입니다. ✨
 
+## 🎯 [4.1.2] - 2026-12-25
+
+> 🛠️ **Patch Release** — 대화형 `--dry-run` 완료 화면(`install` / `rollback` / `uninstall`)이 스크롤되지 않고 **단일 풀스크린(Alt-Screen) 프레임** 안에서 표시되도록 개선하고, 중복 요약 카드를 제거했습니다.
+
+### ✨ 주요 개선 사항 (Improvements)
+
+- **`install_service.sh --dry-run`**: Step 4 완료 시 Alt-Screen을 닫지 않고 같은 화면에 `[DRY-RUN]` 실행 계획 카드 + `여기서 종료 (변경 없음)` / `이 계획대로 실제 실행하기` 메뉴를 표시합니다. (`확정된 배포 설정` 중복 카드 제거)
+- **`rollback_service.sh --dry-run` / `uninstall_service.sh --dry-run`**: 대화형 환경에서 실행 계획 및 선택 메뉴를 풀스크린 프레임 안에서 렌더링하고 종료/실행 시 원래 터미널로 복원합니다.
+
+---
+
 ## 🎯 [4.1.1] - 2026-12-25
 
 > 🛠️ **Patch Release** — 대화형 터미널에서 `--dry-run` 완료 후, **기본 포커스를 `여기서 종료 (변경 없음)`으로 안전하게 유지**한 채 **이 계획대로 바로 실제 실행**으로 전환할 수 있는 메뉴를 추가했습니다.

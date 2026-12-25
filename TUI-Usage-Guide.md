@@ -1,4 +1,4 @@
-# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.1.1+)
+# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.1.2+)
 
 v4.0.0부터 `install_service.sh`, `rollback_service.sh`, `uninstall_service.sh`는 **외부 의존성 없는 Pure Bash 풀스크린 ANSI TUI**(`Alternate Screen Buffer` + **SGR 마우스 클릭/스크롤 휠**)로 동작합니다.
 
@@ -145,9 +145,9 @@ TUI_MOUSE=0 ./install_service.sh
 
 ![삭제 드라이런 실행 결과](images/dryrun_uninstall.png)
 
-### ④ 대화형 `--dry-run` 완료 후 실제 실행 전환 (v4.1.1+)
+### ④ 풀스크린 `--dry-run` 완료 후 실제 실행 전환 (v4.1.2+)
 
-> 대화형 터미널에서는 계획 출력 직후 **기본 포커스가 `여기서 종료 (변경 없음)`**인 선택 메뉴가 표시됩니다. (`CI=true`, 파이프, `--no-tui`, `--yes` 환경에서는 묻지 않고 즉시 종료)
+> 대화형 터미널에서는 Alt-Screen을 닫지 않고 **같은 풀스크린 한 화면**으로 실행 계획과 선택 메뉴가 교체됩니다. (중복 요약 카드 제거, **기본 포커스: `여기서 종료 (변경 없음)`**)
 
 ![대화형 드라이런 완료 후 안전 종료 및 실제 실행 선택](images/dryrun_interactive_proceed.png)
 
