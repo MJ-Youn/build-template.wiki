@@ -1,4 +1,4 @@
-# 🚀 Build Template Wiki (v4.1.2)
+# 🚀 Build Template Wiki (v4.2.0)
 
 **Spring Boot Build & Deploy Platform**의 공식 문서 Wiki입니다.  
 Gradle 플러그인(`io.github.mj-youn.distribution`)과 Maven 플러그인(`distribution-maven-plugin`)을 단일 원본(SSOT)으로 통합 관리합니다. ✨

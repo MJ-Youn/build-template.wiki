@@ -2,6 +2,23 @@
 
 `io.github.mj-youn.distribution` (Gradle) & `distribution-maven-plugin` (Maven) 빌드/배포 플러그인의 버전별 릴리즈 노트입니다. ✨
 
+## 🎯 [4.2.0] - 2026-12-27
+
+> ✨ **Minor Release** — `build_deploy.sh`에도 **풀스크린 ANSI TUI + 마우스(SGR 클릭/휠) 마법사**와 **`--dry-run` / `--no-tui` / `--yes`** 옵션을 추가했습니다.  
+> _(참고: Maven Central은 월간 한도 초기화일인 `2027-01-01`에 배포 예정이며, Gradle Plugin Portal은 `v4.2.0` 배포 완료)_
+
+### ✨ 주요 신규 기능 (Features)
+
+- **`build_deploy.sh` 풀스크린 3단계 마법사 (`run_build_deploy_tui_wizard`)**:
+    - `Step 1 (프로파일)`: `config.profiles/*` 및 `config/application-*.yml` 자동 감지 + 직전 배포 프로파일(`LAST_PROFILE`) 자동 포커스
+    - `Step 2 (옵션)`: 배포 권한(`--user`/`--sudo`), 패키징 유형(`기본값`/`jar`/`tomcat`), `Git Pull` 실행 여부 선택
+    - `Step 3 (확인)`: 최종 설정 요약 카드 & `빌드 & 배포 시작 / 설정 다시 수정하기 / 취소` (`--dry-run` 시 같은 풀스크린 안에서 실행 계획 카드 + 안전 종료 기본값)
+- **신규 CLI 옵션**: `--no-tui`, `--yes` / `-y`, `--dry-run`
+- **단독 실행 폴백 및 `set +e` 안전 처리**: `scripts/common/bootstrap.sh` 미존재 시에도 안전하게 Plain 폴백되며, `ESC`/`q` 입력 시 터미널 복원 보장
+- **테스트 추가 (`scripts/common/tests/test_build_deploy.sh`)**: `--no-tui` / `--dry-run` 및 `gradlew` 호출 0건 검증 (17 passed, 0 failed)
+
+---
+
 ## 🎯 [4.1.2] - 2026-12-25
 
 > 🛠️ **Patch Release** — 대화형 `--dry-run` 완료 화면(`install` / `rollback` / `uninstall`)이 스크롤되지 않고 **단일 풀스크린(Alt-Screen) 프레임** 안에서 표시되도록 개선하고, 중복 요약 카드를 제거했습니다.

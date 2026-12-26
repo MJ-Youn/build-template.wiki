@@ -1,4 +1,4 @@
-# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.1.2+)
+# 🖥️ 풀스크린 TUI 배포/롤백/삭제 사용법 (v4.2.0+)
 
 v4.0.0부터 `install_service.sh`, `rollback_service.sh`, `uninstall_service.sh`는 **외부 의존성 없는 Pure Bash 풀스크린 ANSI TUI**(`Alternate Screen Buffer` + **SGR 마우스 클릭/스크롤 휠**)로 동작합니다.
 
@@ -150,6 +150,20 @@ TUI_MOUSE=0 ./install_service.sh
 > 대화형 터미널에서는 Alt-Screen을 닫지 않고 **같은 풀스크린 한 화면**으로 실행 계획과 선택 메뉴가 교체됩니다. (중복 요약 카드 제거, **기본 포커스: `여기서 종료 (변경 없음)`**)
 
 ![대화형 드라이런 완료 후 안전 종료 및 실제 실행 선택](images/dryrun_interactive_proceed.png)
+
+---
+
+## 6️⃣ 빌드 & 원스탑 배포 (`build_deploy.sh`, v4.2.0+)
+
+`./build_deploy.sh` 역시 풀스크린 3단계 마법사(`프로파일 ── 옵션 ── 확인`)와 마우스 클릭/휠, `--dry-run` / `--no-tui` / `--yes` 옵션을 지원합니다.
+
+### Step 1/3: 프로파일 선택 (`LAST_PROFILE` 자동 포커스)
+
+![build_deploy.sh 1단계 프로파일 선택](images/bd_tui_step1_profile.png)
+
+### Step 3/3: 최종 설정 요약 & 실행 확인
+
+![build_deploy.sh 3단계 최종 설정 요약](images/bd_tui_step3_summary.png)
 
 ---
 
